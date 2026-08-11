@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Issue Book</title>
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f7fb;
+            color: #1f2937;
+        }
+
+        .navbar {
+            background: #1e3a8a;
+            color: white;
+            padding: 18px 40px;
+
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 45px auto;
+            padding: 0 20px;
+        }
+
+        .form-card {
+            background: white;
+            padding: 35px;
+
+            border-radius: 14px;
+
+            box-shadow:
+                0 3px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        h2 {
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #6b7280;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        select {
+            width: 100%;
+            padding: 13px;
+
+            border: 1px solid #d1d5db;
+            border-radius: 7px;
+
+            font-size: 15px;
+
+            background: white;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: #1e3a8a;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        button,
+        .cancel {
+
+            flex: 1;
+
+            padding: 13px 20px;
+
+            border-radius: 7px;
+
+            font-size: 15px;
+
+            text-align: center;
+
+            text-decoration: none;
+        }
+
+        button {
+
+            border: none;
+
+            background: #1e3a8a;
+
+            color: white;
+
+            cursor: pointer;
+        }
+
+        .cancel {
+
+            border: 1px solid #d1d5db;
+
+            color: #374151;
+
+            background: white;
+        }
+
+        .message {
+
+            padding: 12px;
+
+            margin-bottom: 20px;
+
+            background: #fee2e2;
+
+            color: #991b1b;
+
+            border-radius: 7px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <strong>📚 Library Management System</strong>
+        <div class="nav-links">
+            <a href="/">Dashboard</a>
+            <a href="/books">Books</a>
+            <a href="/users">Users</a>
+            <a href="/issue">Issue Book</a>
+            <a href="/return">Return Book</a>
+            <a href="/transactions">Transactions</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </nav>
+
+
+    <main class="container">
+
+        <div class="form-card">
+
+            <h2>📖 Issue Book</h2>
+
+            <p class="subtitle">
+                Select a user and an available book.
+            </p>
+
+
+            {% if message %}
+
+            <div class="message">
+                {{ message }}
+            </div>
+
+            {% endif %}
+
+
+            {% if books and users %}
+
+            <form method="POST">
+
+
+                <div class="form-group">
+
+                    <label for="user_id">
+                        Select User
+                    </label>
+
+                    <select
+                        name="user_id"
+                        id="user_id"
+                        required
+                    >
+
+                        <option value="">
+                            -- Select User --
+                        </option>
+
+
+                        {% for user in users %}
+
+                        <option value="{{ user[0] }}">
+
+                            {{ user[1] }}
+                            — {{ user[2] }}
+
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="book_id">
+                        Select Book
+                    </label>
+
+                    <select
+                        name="book_id"
+                        id="book_id"
+                        required
+                    >
+
+                        <option value="">
+                            -- Select Book --
+                        </option>
+
+
+                        {% for book in books %}
+
+                        <option value="{{ book[0] }}">
+
+                            {{ book[1] }}
+                            — {{ book[2] }}
+                            ({{ book[3] }} available)
+
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+
+                <div class="buttons">
+
+                    <a
+                        href="/"
+                        class="cancel"
+                    >
+                        Cancel
+                    </a>
+
+                    <button type="submit">
+                        Issue Book
+                    </button>
+
+                </div>
+
+
+            </form>
+
+            {% elif not users %}
+
+                <div class="message">
+                    Please register at least one user
+                    before issuing a book.
+                </div>
+
+            {% elif not books %}
+
+                <div class="message">
+                    No books are currently available.
+                </div>
+
+            {% endif %}
+
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>

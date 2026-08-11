@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Edit User - Library Management System</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
+    <style>
+
+        .form-card {
+            max-width: 650px;
+            margin: 40px auto;
+        }
+
+        .form-title {
+            margin-bottom: 8px;
+        }
+
+        .form-subtitle {
+            color: #6b7280;
+            margin-bottom: 30px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .cancel-btn,
+        .update-btn {
+            flex: 1;
+            padding: 12px;
+            border-radius: 7px;
+            text-align: center;
+            font-size: 15px;
+        }
+
+        .cancel-btn {
+            border: 1px solid #d1d5db;
+            text-decoration: none;
+            color: #374151;
+        }
+
+        .update-btn {
+            border: none;
+            background: #1e3a8a;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <strong>📚 Library Management System</strong>
+
+    <div class="nav-links">
+
+        <a href="/">Dashboard</a>
+        <a href="/books">Books</a>
+        <a href="/users">Users</a>
+        <a href="/issue">Issue Book</a>
+        <a href="/return">Return Book</a>
+        <a href="/transactions">Transactions</a>
+        <a href="/logout">Logout</a>
+
+    </div>
+
+</nav>
+
+
+<main class="container">
+
+    <div class="card form-card">
+
+        <h2 class="form-title">
+            ✏️ Edit User
+        </h2>
+
+        <p class="form-subtitle">
+            Update the user's information.
+        </p>
+
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+
+            {% if messages %}
+
+                {% for category, message in messages %}
+
+                    <div class="flash {{ category }}">
+                        {{ message }}
+                    </div>
+
+                {% endfor %}
+
+            {% endif %}
+
+        {% endwith %}
+
+
+        <form method="POST">
+
+            <div class="form-group">
+
+                <label for="name">
+                    Full Name
+                </label>
+
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    value="{{ user[1] }}"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="email">
+                    Email
+                </label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    value="{{ user[2] }}"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="phone">
+                    Phone Number
+                </label>
+
+                <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    value="{{ user[3] }}"
+                    required
+                >
+
+            </div>
+
+
+            <div class="buttons">
+
+                <a
+                    href="/users"
+                    class="cancel-btn"
+                >
+                    Cancel
+                </a>
+
+                <button
+                    type="submit"
+                    class="update-btn"
+                >
+                    Update User
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</main>
+
+</body>
+
+</html>

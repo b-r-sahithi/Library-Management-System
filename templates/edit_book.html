@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Book - Library Management System</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
+    <style>
+
+        .form-card {
+            max-width: 650px;
+            margin: 40px auto;
+        }
+
+        .form-title {
+            margin-bottom: 8px;
+        }
+
+        .form-subtitle {
+            color: #6b7280;
+            margin-bottom: 30px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .cancel-btn {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 7px;
+            text-align: center;
+            text-decoration: none;
+            color: #374151;
+        }
+
+        .update-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 7px;
+            background: #1e3a8a;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <strong>📚 Library Management System</strong>
+
+    <div class="nav-links">
+
+        <a href="/">Dashboard</a>
+        <a href="/books">Books</a>
+        <a href="/users">Users</a>
+        <a href="/issue">Issue Book</a>
+        <a href="/return">Return Book</a>
+        <a href="/transactions">Transactions</a>
+        <a href="/logout">Logout</a>
+
+    </div>
+
+</nav>
+
+
+<main class="container">
+
+    <div class="card form-card">
+
+        <h2 class="form-title">
+            ✏️ Edit Book
+        </h2>
+
+        <p class="form-subtitle">
+            Update the details of this book.
+        </p>
+
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+
+            {% if messages %}
+
+                {% for category, message in messages %}
+
+                    <div class="flash {{ category }}">
+                        {{ message }}
+                    </div>
+
+                {% endfor %}
+
+            {% endif %}
+
+        {% endwith %}
+
+
+        <form method="POST">
+
+            <div class="form-group">
+
+                <label for="title">
+                    Book Title
+                </label>
+
+                <input
+                    type="text"
+                    id="title"
+                    name="title"
+                    value="{{ book[1] }}"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="author">
+                    Author
+                </label>
+
+                <input
+                    type="text"
+                    id="author"
+                    name="author"
+                    value="{{ book[2] }}"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="category">
+                    Category
+                </label>
+
+                <select
+                    id="category"
+                    name="category"
+                    required
+                >
+
+                    <option value="">
+                        -- Select Category --
+                    </option>
+
+                    {% for category in [
+                        "Fiction",
+                        "History",
+                        "Crime",
+                        "Programming",
+                        "Science",
+                        "Biography",
+                        "Fantasy",
+                        "Romance",
+                        "Education",
+                        "Other"
+                    ] %}
+
+                        <option
+                            value="{{ category }}"
+                            {% if book[3] == category %}
+                                selected
+                            {% endif %}
+                        >
+                            {{ category }}
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="quantity">
+                    Total Quantity
+                </label>
+
+                <input
+                    type="number"
+                    id="quantity"
+                    name="quantity"
+                    min="1"
+                    value="{{ book[4] }}"
+                    required
+                >
+
+            </div>
+
+
+            <div class="buttons">
+
+                <a
+                    href="/books"
+                    class="cancel-btn"
+                >
+                    Cancel
+                </a>
+
+                <button
+                    type="submit"
+                    class="update-btn"
+                >
+                    Update Book
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</main>
+
+</body>
+
+</html>

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Return Book - Library Management System</title>
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f7fb;
+            color: #1f2937;
+        }
+
+        .navbar {
+            background: #1e3a8a;
+            color: white;
+            padding: 18px 40px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .header {
+            margin-bottom: 25px;
+        }
+
+        .header h2 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #6b7280;
+        }
+
+        .table-container {
+            background: white;
+            padding: 20px;
+
+            border-radius: 12px;
+
+            overflow-x: auto;
+
+            box-shadow:
+                0 3px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 15px;
+
+            text-align: left;
+
+            border-bottom:
+                1px solid #e5e7eb;
+        }
+
+        th {
+            background: #f8fafc;
+        }
+
+        .return-btn {
+            background: #15803d;
+            color: white;
+
+            border: none;
+
+            padding: 9px 15px;
+
+            border-radius: 6px;
+
+            cursor: pointer;
+
+            font-weight: bold;
+        }
+
+        .return-btn:hover {
+            background: #166534;
+        }
+
+        .message {
+            padding: 12px;
+            margin-bottom: 20px;
+
+            background: #fee2e2;
+            color: #991b1b;
+
+            border-radius: 7px;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 40px;
+
+            color: #6b7280;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <strong>📚 Library Management System</strong>
+        <div class="nav-links">
+            <a href="/">Dashboard</a>
+            <a href="/books">Books</a>
+            <a href="/users">Users</a>
+            <a href="/issue">Issue Book</a>
+            <a href="/return">Return Book</a>
+            <a href="/transactions">Transactions</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </nav>
+
+
+    <main class="container">
+
+        <div class="header">
+
+            <h2>🔄 Return Book</h2>
+
+            <p>
+                Books currently issued to library users.
+            </p>
+
+        </div>
+
+
+        {% if message %}
+
+        <div class="message">
+            {{ message }}
+        </div>
+
+        {% endif %}
+
+
+        <div class="table-container">
+
+            {% if issued_books %}
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Transaction ID</th>
+
+                        <th>Book</th>
+
+                        <th>User</th>
+
+                        <th>Issue Date</th>
+
+                        <th>Action</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% for transaction in issued_books %}
+
+                    <tr>
+
+                        <td>
+                            {{ transaction[0] }}
+                        </td>
+
+                        <td>
+                            {{ transaction[1] }}
+                        </td>
+
+                        <td>
+                            {{ transaction[2] }}
+                        </td>
+
+                        <td>
+                            {{ transaction[3] }}
+                        </td>
+
+                        <td>
+
+                            <form
+                                method="POST"
+                                onsubmit="return confirm(
+                                    'Are you sure you want to return this book?'
+                                );"
+                            >
+
+                                <input
+                                    type="hidden"
+                                    name="transaction_id"
+                                    value="{{ transaction[0] }}"
+                                >
+
+                                <button
+                                    type="submit"
+                                    class="return-btn"
+                                >
+                                    Return
+                                </button>
+
+                            </form>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+            {% else %}
+
+            <div class="empty">
+
+                <h3>📚 No books currently issued</h3>
+
+                <p>
+                    All books have been returned.
+                </p>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>
